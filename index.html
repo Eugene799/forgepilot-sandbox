@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ForgePilot preview sandbox</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        font: 13px system-ui, sans-serif;
+        color: #475569;
+        background: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <p id="status">Waiting for the workspace to send a build…</p>
+    <script>
+      (function () {
+        var READY = 'forgepilot-preview:ready';
+        var RENDER = 'forgepilot-preview:render';
+        var MAX_DOCUMENT_LENGTH = 2 * 1024 * 1024;
+
+        window.addEventListener('message', function (event) {
+          // Only the embedding page may drive this frame.
+          if (event.source !== window.parent) return;
+          var data = event.data;
+          if (!data || data.type !== RENDER || typeof data.document !== 'string') return;
+          if (data.document.length > MAX_DOCUMENT_LENGTH) return;
+          // The document comes from the workspace, not from this host: replace
+          // this page with it and let the app run in the frame's own origin.
+          document.open();
+          document.write(data.document);
+          document.close();
+        });
+
+        if (window.parent !== window) {
+          window.parent.postMessage({ type: READY }, '*');
+        }
+      })();
+    </script>
+  </body>
+</html>

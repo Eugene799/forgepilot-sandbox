@@ -1,0 +1,5 @@
+/*
+  Content-Security-Policy: frame-ancestors https://multi-agent1.eugenemcmillian26.workers.dev http://localhost:3000
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Cache-Control: no-store
